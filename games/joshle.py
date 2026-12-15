@@ -87,8 +87,9 @@ def main():
         screen.fill(BG_COLOR)
 
         # Header
-        title = FONT_MED.render("* MERRY CHRISTMAS JOSH! *", True, TILE_TARGET)
-        screen.blit(title, title.get_rect(center=(WIDTH // 2, 35)))
+        for i, line in enumerate(["Warm up your brain first", "so that you can escape..."]):
+            title = FONT_MED.render(line, True, TILE_TARGET)
+            screen.blit(title, title.get_rect(center=(WIDTH // 2, 22 + i * 26)))
 
         # Feedback Message
         msg_surf = FONT_SMALL.render(message, True, msg_color)
