@@ -1,5 +1,16 @@
-import pygame
+import os
 import sys
+
+# If started with a Python that doesn't have pygame (e.g. VS Code's Run button
+# using the system Python), restart using this project's .venv Python instead.
+try:
+    import pygame
+except ModuleNotFoundError:
+    venv_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".venv")
+    venv_python = os.path.join(venv_dir, "bin", "python")
+    if os.path.exists(venv_python) and os.path.realpath(sys.prefix) != os.path.realpath(venv_dir):
+        os.execv(venv_python, [venv_python] + sys.argv)
+    sys.exit("pygame is not installed. Run: games/.venv/bin/pip install pygame-ce")
 
 # --- 1. GAME DATA & DICTIONARY ---
 START_WORD = "HOHO"
